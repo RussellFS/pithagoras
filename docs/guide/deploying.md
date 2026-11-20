@@ -643,7 +643,7 @@ A portal with no password does not run without a login by itself: it waits on th
 
 A password the portal already holds wins over `PORTAL_ALLOW_NO_PASSWORD`: the login applies, and a password removed with the reset command leaves the running portal on its setup screen, not open. Only a start with no password at all runs with no login.
 
-Both Compose files pass both variables on. They bind to the host (`network_mode: host`), so `127.0.0.1` there is the host's own loopback, which a container on Docker's bridge network cannot reach: for a proxy in such a container, set `ALLOW_OPEN=1` and keep the port closed with the host's firewall. With a password, or while it waits for one, the portal listens on every interface and neither is needed.
+Both Compose files pass both variables on. They bind to the host (`network_mode: host`), so `127.0.0.1` there is the host's own loopback, which a container on Docker's bridge network cannot reach: for a proxy in such a container, set `ALLOW_OPEN=1` and keep the port closed with the host's firewall. Without a password, the portal listens on every interface. With a password (or while it waits for one), it binds to `127.0.0.1` only — a reverse proxy on the same host reaches it, and LAN devices do not. To expose a password-protected portal to a LAN or another machine, set `ALLOW_OPEN=1`.
 
 Login attempts are limited per direct network source. A reverse proxy shares that limit across its clients; untrusted forwarding headers do not bypass it. The production UI sends a Content Security Policy that permits the local browser, microphone processing, and configured HTTP/WebSocket services.
 
