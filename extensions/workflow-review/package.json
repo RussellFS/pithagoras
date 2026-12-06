@@ -1,0 +1,10 @@
+{
+  "name": "pithagoras-workflow-review",
+  "version": "0.1.0",
+  "description": "Review evidence and approve daily workflow improvement drafts",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "pi": {},
+  "pithagoras": {"client": "./web/client.js", "style": "./web/client.css", "server": "./src/server.js"},
+  "scripts": {"build": "node build.mjs", "test": "node --test test/*.test.mjs"}
+}
