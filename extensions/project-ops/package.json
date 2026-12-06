@@ -1,0 +1,11 @@
+{
+  "name": "pithagoras-project-ops",
+  "version": "0.1.0",
+  "description": "Project identity and bounded, authenticated LAN inspection",
+  "type": "module",
+  "keywords": ["pi-package"],
+  "license": "Apache-2.0",
+  "pi": { "skills": ["./skills"] },
+  "pithagoras": { "server": "./src/server.js" },
+  "scripts": { "test": "node --test test/*.test.mjs && python3 -m unittest discover -s test -p 'test_*.py'" }
+}
