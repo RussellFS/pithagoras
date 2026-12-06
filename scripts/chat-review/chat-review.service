@@ -1,0 +1,14 @@
+[Unit]
+Description=Daily coding chat workflow review and inert improvement drafts
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/rs/Projects/pithagoras
+Environment=PATH=/home/rs/.local/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TZ=America/Toronto
+ExecStart=/usr/bin/python3 /home/rs/Projects/pithagoras/scripts/chat-review/review.py --model ControlPlane/reasoning
+TimeoutStartSec=15min
+UMask=0077
+Nice=10
