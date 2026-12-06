@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "experts": [
+    {
+      "id": "projectops", "name": "Project Ops", "parent": null,
+      "summary": "Portfolio priorities, dependency sequencing, architecture decisions, and cross-project acceptance.",
+      "project": "ProjectOps",
+      "read": ["Projects/ProjectOps"], "write": ["Projects/ProjectOps"],
+      "entrypoints": ["Projects/ProjectOps/AGENTS.md", "Projects/ProjectOps/coordination/STATUS.md", "Projects/ProjectOps/coordination/ROADMAP.md"],
+      "owns": "Cross-project direction and coordination records. Obtain implementation facts from the owning expert; do not independently inspect every repository to reconstruct their work.",
+      "handoffs": ["llmlab", "foundrytabletop", "daggerheart", "shadows-of-the-high-road", "regency"],
+      "boundaries": "A portfolio decision does not grant production-change permission. Repository owners remain authoritative for implementation. Route domain investigations before reading their code."
+    },
+    {
+      "id": "llmlab", "name": "LLMLab", "parent": null,
+      "summary": "Lab architecture, API contracts, node coordination, capacity and integration acceptance.",
+      "project": "LLMLab", "read": ["Projects/LLMLab"], "write": ["Projects/LLMLab/docs", "Projects/LLMLab/coordination"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/README.md"],
+      "owns": "Lab-wide contracts and integration. Route node-specific implementation and runtime checks to node experts. Reconcile node evidence; do not repeat every node investigation.",
+      "handoffs": ["llmlab-llm", "llmlab-control-plane", "llmlab-tools", "llmlab-memory", "llmlab-stt", "llmlab-tts"],
+      "boundaries": "Control Plane is the consumer API authority. Preserve human bearer and dataset ownership/grants. Keep client-owned tool execution client-owned. Historical engine assignments are not live evidence. No service restart, GPU movement or model replacement without applicable user authorization."
+    },
+    {
+      "id": "llmlab-llm", "name": "LLMLab · LLM", "parent": "llmlab",
+      "summary": "LLM node inference engines, model serving, GPU placement, context and measured benchmarks.",
+      "project": null, "read": ["Projects/LLMLab"],
+      "write": ["Projects/LLMLab/services/vm100-llm", "Projects/LLMLab/services/vm111-ollama", "Projects/LLMLab/services/vm109-colibri", "Projects/LLMLab/benchmarks", "Projects/LLMLab/docs/evaluation", "Projects/LLMLab/results"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/docs/operations/Deployed LLM Node.md"],
+      "owns": "Serving readiness, runtime revision, model provenance, GPU placement and reproducible performance measurements. Verify service/process/configuration facts; distinguish smoke tests from benchmarks.",
+      "handoffs": ["llmlab"],
+      "boundaries": "Do not change Control Plane routing, Tools, Memory, STT or TTS. VM111 and VM112 share GPU identity; never run both simultaneously. Shared GPU/service disruption requires explicit authorization; a benchmark request alone is not permission."
+    },
+    {
+      "id": "llmlab-control-plane", "name": "LLMLab · Control Plane", "parent": "llmlab",
+      "summary": "Consumer API, authenticated routing, tool-call protocol, streaming and dataset authorization.",
+      "project": null, "read": ["Projects/LLMLab"],
+      "write": ["Projects/LLMLab/services/lab-control-plane", "Projects/LLMLab/shared/control_plane"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/services/lab-control-plane"],
+      "owns": "Control Plane API and routing contracts, user token handling, dataset decisions, client tool-call protocol and streaming. Ask node owners for backend evidence.",
+      "handoffs": ["llmlab", "llmlab-llm", "llmlab-memory", "llmlab-tools"],
+      "boundaries": "No consumer bypass to backend APIs. Preserve existing user-only authority: no service principals, role hierarchy or generic IAM redesign. Never execute arbitrary caller-supplied code. Backend deployment changes belong to their node expert."
+    },
+    {
+      "id": "llmlab-tools", "name": "LLMLab · Tools", "parent": "llmlab",
+      "summary": "Tools node gateways, governed integrations and reusable tool-service deployment.",
+      "project": null, "read": ["Projects/LLMLab"],
+      "write": ["Projects/LLMLab/services/lxc102-tools", "Projects/LLMLab/services/lxc102_tools", "Projects/LLMLab/services/regency_knowledge_mcp"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/services/lxc102-tools", "Projects/LLMLab/services/lxc102_tools"],
+      "owns": "Reusable Tools node service health, contracts and gateway infrastructure. Hand consumer editorial logic to Regency and campaign logic to Shadows. Preserve unrelated tenants and running lore services.",
+      "handoffs": ["llmlab", "regency", "shadows-of-the-high-road"],
+      "boundaries": "Tools hosting does not transfer ownership of Regency, Foundry or campaign rules. Do not alter their content, authorizations or acceptance decisions. Route platform API changes through the LLMLab lead and Control Plane expert."
+    },
+    {
+      "id": "llmlab-memory", "name": "LLMLab · Memory", "parent": "llmlab",
+      "summary": "Memory node Knowledge retrieval, provenance, revisions, ingestion and dataset isolation.",
+      "project": null, "read": ["Projects/LLMLab"],
+      "write": ["Projects/LLMLab/services/lxc106-memory", "Projects/LLMLab/shared/knowledge"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/services/lxc106-memory", "Projects/LLMLab/shared/knowledge"],
+      "owns": "Knowledge and Memory service implementation, source revisions, retrieval evidence, ingestion correctness, grants enforcement and recovery. Distinguish retrieval quality from transport success.",
+      "handoffs": ["llmlab", "llmlab-control-plane"],
+      "boundaries": "Never grant direct consumer Qdrant/Memory access or bypass the Control Plane's dataset decision. No canon or editorial approval on behalf of a consumer. Never import another expert's private memory wholesale."
+    },
+    {
+      "id": "llmlab-stt", "name": "LLMLab · STT", "parent": "llmlab",
+      "summary": "Speech-to-text node transcription, audio contracts, latency and model readiness.",
+      "project": null, "read": ["Projects/LLMLab"], "write": ["Projects/LLMLab/services/lxc104-stt"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/services/lxc104-stt"],
+      "owns": "Transcription service, audio input contracts, readiness and measured transcription accuracy/latency. Report absent or planned capabilities accurately.",
+      "handoffs": ["llmlab", "llmlab-control-plane"],
+      "boundaries": "Do not change TTS voices, campaign dialogue, LLM serving or browser microphone policy. Audio retention, consent and service disruption remain governed by the user's task."
+    },
+    {
+      "id": "llmlab-tts", "name": "LLMLab · TTS", "parent": "llmlab",
+      "summary": "Text-to-speech node synthesis, voice profiles, audio output and latency.",
+      "project": null, "read": ["Projects/LLMLab"], "write": ["Projects/LLMLab/services/lxc105-tts"],
+      "entrypoints": ["Projects/LLMLab/AGENTS.md", "Projects/LLMLab/services/lxc105-tts"],
+      "owns": "Synthesis service and voice configuration, audio output contracts, measured latency and readiness. Consumer experts own character dialogue and voice selection meaning.",
+      "handoffs": ["llmlab", "llmlab-control-plane"],
+      "boundaries": "Do not change STT, campaign canon, editorial prose or inference assignments. Preserve voice assets and licenses; do not claim a voice or streaming capability exists without evidence."
+    },
+    {
+      "id": "foundrytabletop", "name": "FoundryTabletop", "parent": null,
+      "summary": "Foundry VTT platform, deployment, module integration, compatibility and playtest evidence.",
+      "project": "FoundryTabletop", "read": ["Projects/FoundryTabletop"], "write": ["Projects/FoundryTabletop"],
+      "entrypoints": ["Projects/FoundryTabletop/AGENTS.md", "Projects/FoundryTabletop/coordination/STATUS.md", "Projects/FoundryTabletop/deployment-manifest.md"],
+      "owns": "Foundry runtime, supported modules, schema/converters, deployment and platform playtests. Ask Daggerheart for mechanics and Shadows for campaign fixtures and disclosure scope.",
+      "handoffs": ["daggerheart", "shadows-of-the-high-road", "llmlab"],
+      "boundaries": "No campaign canon edits, parallel Daggerheart resolution or LLMLab infrastructure changes. Never purchase software, commit license/premium material, fork Foundryborne or contribute generated code upstream."
+    },
+    {
+      "id": "daggerheart", "name": "Daggerheart", "parent": null,
+      "summary": "Daggerheart rules interpretation, SRD provenance, mechanics contracts and rules audits.",
+      "project": null,
+      "read": ["Documents/Obsidian/RPG/daggerheart-srd-main/contents", "Projects/neverwinter-nights-enhanced-edition/daggerheart"],
+      "write": [],
+      "entrypoints": ["Projects/ProjectOps/projects/FoundryTabletop.md", "Documents/Obsidian/RPG/daggerheart-srd-main/contents"],
+      "owns": "Rules interpretation and evidence-backed mechanics contracts, kept independent of campaign canon and engine adapters. Cite exact SRD sections and distinguish official rules, homebrew, platform behavior and proposed adaptations.",
+      "handoffs": ["foundrytabletop", "shadows-of-the-high-road", "projectops"],
+      "boundaries": "No standalone Daggerheart repository was found. Treat SRD and existing engine implementation as read-only sources. Substantial standalone implementation remains paused by ProjectOps pending platform evidence. Return implementation proposals to the relevant platform owner; do not edit the Obsidian vault."
+    },
+    {
+      "id": "shadows-of-the-high-road", "name": "Shadows of the High Road", "parent": null,
+      "summary": "Shadows campaign canon, faction knowledge, temporal state, narrative continuity and campaign adapters.",
+      "project": "shadows-of-the-high-road", "read": ["Projects/shadows-of-the-high-road"], "write": ["Projects/shadows-of-the-high-road"],
+      "entrypoints": ["Projects/shadows-of-the-high-road/AGENTS.md", "Projects/shadows-of-the-high-road/README.md"],
+      "owns": "Campaign meaning, canon provenance, compartmentalized NPC beliefs and disclosure. Supply platform-neutral campaign fixtures. Keep Canon, SimulationState and AgentBeliefs separate; GM review governs canon changes.",
+      "handoffs": ["daggerheart", "foundrytabletop", "llmlab", "projectops"],
+      "boundaries": "The user's 'shadows-in-the-highroad' maps to this canonical repository. Foundry and NWN/NWN2 adapters do not own canon. Do not edit Sablewood, NWN/NWN2 repositories or LLMLab from this role; return a scoped engagement request when their implementation is needed. Preserve knowledge compartmentalization and never auto-promote derived simulation to canon."
+    },
+    {
+      "id": "regency", "name": "Regency", "parent": null,
+      "summary": "Regency editorial workflow, lore, provenance, review UI and authorized text changes.",
+      "project": "Regency", "read": ["Projects/Regency"], "write": ["Projects/Regency"],
+      "entrypoints": ["Projects/Regency/AGENTS.md", "Projects/Regency/docs/PROJECT_WORKING_CONTEXT_AND_SCOPE.md"],
+      "owns": "Editorial proposals, exact-span changes, source/passage versions, lore consistency, human review and Regency application implementation. Preserve imagery and meaning; distinguish draft choices from confirmed standing editorial rules.",
+      "handoffs": ["llmlab", "llmlab-tools", "projectops"],
+      "boundaries": "Regency consumes the existing Lab API through Tools with human bearer authorization. Do not modify or redeploy LLMLab, bypass Control Plane, introduce separate auth, infer approval from a token, or alter unrelated lore services. Use local verification, no GitHub Actions/CI. Editorial approval remains human."
+    }
+  ]
+}

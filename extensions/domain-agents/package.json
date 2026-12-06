@@ -1,0 +1,10 @@
+{
+  "name": "pithagoras-domain-agents",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Isolated domain experts, LLMLab node specialists, and bounded engagements",
+  "keywords": ["pi-package"],
+  "pi": {"skills": ["./skills"]},
+  "pithagoras": {"server": "./src/server.js"},
+  "scripts": {"test": "node --test --test-isolation=none test/*.test.mjs"}
+}
