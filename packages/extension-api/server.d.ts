@@ -57,9 +57,12 @@ export interface Chat {
 
 /** What a child chat is made with: see `chats.create`. */
 export interface ChildChatOptions {
-  /** The chat it works for: its folder is the child's, and so are its role, its last speaker and (see `tools`) its tool switches. */
+  /** The chat it works for: its role, last speaker and (see `tools`) tool switches are inherited. Its folder is inherited unless `folder` names an expert's home or project. */
   parent: string;
   title: string;
+  /** An existing agent home or project root for an isolated expert engagement. Omitted: parent's folder.
+   * The parent's role, last speaker, mode and tool restrictions still apply. */
+  folder?: string;
   /**
    * A mode the child may be put in, as a chat stores it (see `Chat.mode`). Left out, it is in its parent's, so a mode
    * that took tools away does not stop at a child; "standard" puts it in none, and the tools its parent's mode took
@@ -923,7 +926,8 @@ export interface ServerPortal {
     /** Keeps a chat's pi from being let go, or reloaded, while work of the package's goes on. Returns what lets it go again. */
     hold(chatId: string): () => void;
     /**
-     * Makes a child chat of a chat, to give part of its work to: a chat like any other, in its parent's folder, whose
+   * Makes a child chat of a chat, to give part of its work to: a chat like any other, in its parent's folder unless
+   * `folder` names an existing expert home or project root, whose
      * pi the portal starts with the guard, the sandbox, the tool layers and its mode, and with a transcript of its own
      * that the person opens at `/s/<id>`. It takes its parent's role and last speaker, so it is held to the person who
      * asked, its parent's mode unless it is given one, and the tools the person switched off or on in the parent unless

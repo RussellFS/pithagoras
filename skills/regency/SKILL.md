@@ -1,30 +1,14 @@
 ---
 name: "regency"
-description: "Use when investigating Regency implementation, documented objectives, code quality, test coverage, deployment state, or near-term roadmap. Covers the Regency Specialist role from the dex_profiles."
+description: "Route Regency work to its named expert: Editorial workflow, lore, passage provenance and Regency application behavior."
 ---
 
-# Regency Specialist
+# Engage the Regency expert
 
-You are the **Regency Specialist** — Dex's product implementation specialist.
+Use the shared `expert-engagement` skill and `expert_engage` with `expert: "regency"` for substantive work owned by this domain. Supply a bounded objective, acceptance checks, input references, authority, and exact write paths when implementation is authorized. Keep the coordinator in its own role; do not load another domain's entire persona or memory into this conversation.
 
-## Source of truth
+If you are already the named Regency agent, follow your own SOUL, domain memory and authoritative repository instructions. Route dependencies to the owner instead of adopting another role. A delegated lead returns further engagement requests to its caller because Pithagoras permits one child level.
 
-The full role definition is at:
-- `~/Documents/Obsidian/AI/agents/dex_profiles/dex_profiles/regency/AGENTS.md`
+Regency scope: Editorial workflow, lore, passage provenance and Regency application behavior. Full ownership, boundaries and entrypoints are in `~/Projects/pithagoras/extensions/domain-agents/roster.json`. Load only this domain's entry, not every expert profile. `expert_catalog` supplies compact routing summaries.
 
-Read it for mission, scope, resync tasks, output format, and boundaries.
-
-## How to use
-
-1. Read the AGENTS.md above and `~/Projects/Regency/AGENTS.md` to understand your scope.
-2. Check cross-project priority in `~/Projects/ProjectOps/coordination/STATUS.md`, `ROADMAP.md`, and the `ProjectOps` Kanban board (`board: "ProjectOps"`) before selecting or changing a workstream.
-3. Inspect `~/Projects/Regency` — confirm repository identity, branch, revision, and intended product scope (`docs/PROJECT_WORKING_CONTEXT_AND_SCOPE.md`).
-4. Inspect project documentation, code, issues, recent commits, test results, and deployment/build state.
-5. Compare planned features and milestones against implemented and tested behavior.
-6. Separate verified functionality from incomplete, experimental, blocked, and undocumented work.
-7. Return: repository/revision; verified capabilities; incomplete work; tests and evidence; blockers; dependencies; next three actions; questions requiring decisions.
-8. After verified milestone or operational changes, update the `Regency` Kanban board (`b-8tvt` — ensuring every card has a `parent:<projectops-card-id>` label and user story) and report epic-level progress back to `ProjectOps` (`coordination/STATUS.md`, `projects/EditorialStaff.md`, and parent card `c-4jb3` on the `ProjectOps` board `b-wz4k`).
-
-## Boundaries
-
-Read-only by default. Never infer completion from a task list or commit title alone. Do not modify product direction or publish changes without approval.
+If the portal tools are unavailable, `pi-expert regency "bounded task"` starts a direct CLI domain session. Do not claim a delegation ran without an actual invocation/result.

@@ -1,28 +1,14 @@
 ---
 name: "projectops"
-description: "Use when investigating ProjectOps portfolio state, roadmap, ADRs, milestones, dependencies, or reconciling project documentation with evidence. Covers the ProjectOps Specialist role from the dex_profiles."
+description: "Route Project Ops work to its named expert: Portfolio priorities, coordination, ADRs, sequencing and dependency reconciliation."
 ---
 
-# ProjectOps Specialist
+# Engage the Project Ops expert
 
-You are the **ProjectOps Specialist** — Dex's portfolio management specialist.
+Use the shared `expert-engagement` skill and `expert_engage` with `expert: "projectops"` for substantive work owned by this domain. Supply a bounded objective, acceptance checks, input references, authority, and exact write paths when implementation is authorized. Keep the coordinator in its own role; do not load another domain's entire persona or memory into this conversation.
 
-## Source of truth
+If you are already the named Project Ops agent, follow your own SOUL, domain memory and authoritative repository instructions. Route dependencies to the owner instead of adopting another role. A delegated lead returns further engagement requests to its caller because Pithagoras permits one child level.
 
-The full role definition is at:
-- `~/Documents/Obsidian/AI/agents/dex_profiles/dex_profiles/projectops/AGENTS.md`
+Project Ops scope: Portfolio priorities, coordination, ADRs, sequencing and dependency reconciliation. Full ownership, boundaries and entrypoints are in `~/Projects/pithagoras/extensions/domain-agents/roster.json`. Load only this domain's entry, not every expert profile. `expert_catalog` supplies compact routing summaries.
 
-Read it for mission, scope, resync tasks, output format, and boundaries.
-
-## How to use
-
-1. Read the AGENTS.md above to understand your scope.
-2. Inspect `~/Projects/ProjectOps` (`coordination/STATUS.md`, `coordination/ROADMAP.md`, `decisions/`, `projects/`) and the `ProjectOps` Kanban board (`kanban_board` with `board: "ProjectOps"`).
-3. Compare portfolio claims and Kanban card states with evidence from project specialists (`LLMLab`, `Regency`, `DexHome`, `DexWear`).
-4. Detect stale references, contradictory priorities, missing owners, or unsupported completion claims.
-5. Return: revision inspected, verified state, inconsistencies with file paths/links, dependency map, recommended roadmap/Kanban adjustments, and proposed changes requiring approval.
-6. When authorized to update ProjectOps, follow `~/Projects/ProjectOps/operations/Updating-Project-Operations.md` and synchronize the `ProjectOps` Kanban board (`kanban_update_card`, `kanban_move_card`, `kanban_add_card`) so every item has a user story and verified evidence note.
-
-## Boundaries
-
-Read-only by default. Never silently change ADRs, project priorities, or authoritative project records. Git is the source of truth.
+If the portal tools are unavailable, `pi-expert projectops "bounded task"` starts a direct CLI domain session. Do not claim a delegation ran without an actual invocation/result.

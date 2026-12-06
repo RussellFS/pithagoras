@@ -17,7 +17,7 @@ Read it for the full delegation instructions and output requirements.
 ## How to use
 
 1. Read the RESYNC_PROMPT.md above for the full resync protocol.
-2. Delegate evidence-based investigations to the coordinator, projectops, regency, and llmlab skills.
+2. Use `expert_catalog` and `expert_engage` for the relevant named domain owners. Start with Project Ops for the portfolio scope; engage only affected domains, and let LLMLab identify its affected node specialists. Shared skills support these experts; loading several persona skills into one conversation is not delegation.
 3. Confirm the canonical Regency repository before analyzing it.
 4. Produce ONE consolidated assessment covering:
    - Current verified state of each project (with repository/revision and evidence)

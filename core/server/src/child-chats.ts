@@ -34,6 +34,7 @@ import { workspaceRoot } from "./workspaces.js";
 export interface ChildChatOptions {
   parent: string;
   title: string;
+  folder?: string;
   mode?: string;
   model?: { provider: string; id: string };
   listed?: boolean;
@@ -87,6 +88,14 @@ export function newChildChat(options: unknown, creator: string): SessionRow {
   if (parent.kind === "heartbeat") throw new TypeError("A heartbeat cannot have child chats: it looks around on its own, held to reading, which a child chat would not be");
   const title = cleanTitle(asked.title);
   if (!title) throw new TypeError("A child chat needs a title");
+  let workspace = parent.workspace;
+  if (asked.folder !== undefined) {
+    if (!text(asked.folder)) throw new TypeError("An expert folder must be an existing agent home or project root");
+    const target = agentOrProjectFolder(asked.folder);
+    if (!target) throw new TypeError("An expert folder must be an existing agent home or project root");
+    if (asked.tools === "defaults") throw new TypeError("A child in an expert folder must inherit its parent's tool restrictions");
+    workspace = target;
+  }
   if (asked.listed !== undefined && typeof asked.listed !== "boolean") throw new TypeError("listed is true or false");
   if (asked.unattended !== undefined && asked.unattended !== true) throw new TypeError("unattended is true, or left out");
   if (asked.tools !== undefined && asked.tools !== "parent" && asked.tools !== "defaults") throw new TypeError('tools is "parent" or "defaults"');
@@ -95,7 +104,7 @@ export function newChildChat(options: unknown, creator: string): SessionRow {
   const unattended = asked.unattended === true || parent.unattended === 1;
   // A chat nobody attends does work of the package's, not the conversation its parent is: the tools the person switched
   // for that conversation are not its own unless asked for.
-  const defaults = asked.tools === "defaults" || (asked.tools === undefined && unattended);
+  const defaults = asked.tools === "defaults" || (asked.folder === undefined && asked.tools === undefined && unattended);
   const model = asked.model as ChildChatOptions["model"] | undefined;
   if (model !== undefined && (!model || typeof model !== "object" || !text(model.provider) || !text(model.id))) {
     throw new TypeError("A child chat's model is a provider and an id, as pi names them");
@@ -127,7 +136,7 @@ export function newChildChat(options: unknown, creator: string): SessionRow {
   createSession({
     id,
     title,
-    workspace: parent.workspace,
+    workspace,
     executor: parent.executor,
     kind: "task",
     parent_id: parent.id,
